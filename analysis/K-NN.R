@@ -11,12 +11,15 @@ ffm = read.csv2("data/processed/ffm_clean.csv")
 # add cols with target values
 ffm_temp = ffm %>%
   mutate(
-    ziel_36h = lead(T2M, 60),
-    ziel_40h = lead(T2M, 64),
-    ziel_44h = lead(T2M, 68),
-    ziel_60h = lead(T2M, 84),
-    ziel_64h = lead(T2M, 88),
-    ziel_68h = lead(T2M, 92)
+    doy     = yday(as.Date(time_utc)),
+    doy_sin = sin(2 * pi * doy / 365.25), # mit sin und cos damit eindeutig
+    doy_cos = cos(2 * pi * doy / 365.25), # sonst könnte 1 jan mit 1 juni gleich sein usw.
+    ziel_36h = lead(T2M, 61),
+    ziel_40h = lead(T2M, 65),
+    ziel_44h = lead(T2M, 69),
+    ziel_60h = lead(T2M, 85),
+    ziel_64h = lead(T2M, 89),
+    ziel_68h = lead(T2M, 93)
   )
 
 # remembering row number, remove NAs one time
@@ -61,30 +64,6 @@ KNN_function = function(obs_time, features, k,  w = rep(1, length(features))){
   
   return(neighbor_outcomes_matrix)
 }
-
-probs = c(0.025, 0.25, 0.5, 0.75, 0.975)
-
-features = c("T2M", "month", "day", "WS10")
-q_temp_KNN = t(apply(KNN_function("2026-11-23 23:00:00", features, 50), 1, quantile, probs = probs, na.rm = TRUE))
-
-# q_temp_KNN = (q_temp_KNN + q_temp)/2
-
-forecast_date = "2026-11-25"   # Mittwoch der Abgabe
-# for temperature
-
-su_q_temp = data.frame(
-  forecast_date = forecast_date,
-  target  = "temperature",
-  horizon = c("36 hour", "40 hour", "44 hour", "60 hour", "64 hour", "68 hour"),
-  round(q_temp_KNN, 2)
-)
-names(su_q_temp)[4:8] = c("q0.025", "q0.25", "q0.5", "q0.75", "q0.975")
-rownames(su_q_temp) = NULL
-
-su_q_temp
-write.csv(su_q_temp, "data/processed/quantiles_temp.csv", row.names = F)
-
-
 
 
 

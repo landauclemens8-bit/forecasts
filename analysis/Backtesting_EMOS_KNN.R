@@ -3,9 +3,9 @@
 #K-NN function laden
 source("analysis/K-NN.R")
 
-features = c("T2M", "month", "day")
-k = 50
-years_back = 30
+features = c("T2M", "doy_sin", "doy_cos", "WS10")
+k = 100
+years_back = 20
 leads = c(60, 64, 68, 84, 88, 92)
 horizon_names = c("36 hour", "40 hour", "44 hour", "60 hour", "64 hour", "68 hour")
 
@@ -17,11 +17,11 @@ obs_all = sapply(leads, function(l) lead(ffm$T2M, l))
 colnames(obs_all) = horizon_names
 
 # contains rownumbers of the simulated forecast dates (Tuesday, 23:00 Uhr)
-cand = which(ffm$weekday == "Tuesday" & ffm$hour == 23 &
+cand = which(ffm_temp$weekday == "Tuesday" & ffm$hour == 23 &
                seq_len(n) > n - years_back*8766 &  # 8766 stunden pro jahr 
                seq_len(n) <= n - 92)       # nicht die letzten 92 tage 
 
-cand = cand[complete.cases(ffm[cand, features]) & complete.cases(obs_all[cand, ])]
+cand = cand[complete.cases(ffm_temp[cand, features]) & complete.cases(obs_all[cand, ])]
 
 bt_emos = do.call(rbind, lapply(cand, function(i) {
   # KNN: 6 Horizonte x k Nachbarn
