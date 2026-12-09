@@ -1,8 +1,8 @@
 # Backtesting KNN
 
-probs     = c(0.025, 0.25, 0.5, 0.75, 0.975)
+probs = c(0.025, 0.25, 0.5, 0.75, 0.975)
 features  = c("T2M", "doy_sin", "doy_cos", "WS10", "press", "dew")
-leads     = c(61, 65, 69, 85, 89, 93)
+leads = c(61, 65, 69, 85, 89, 93)
 hor_names = c("36 hour", "40 hour", "44 hour", "60 hour", "64 hour", "68 hour")
 
 
