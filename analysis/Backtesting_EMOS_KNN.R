@@ -57,7 +57,7 @@ emos_test = bt_emos %>%
 
 
 # CRPS einer Gaussian forecast dist
-crps_gaussian <- function(mu, sigma, y) {
+crps_gaussian = function(mu, sigma, y) {
   z = (y - mu) / sigma
   sigma * (z * (2 * pnorm(z) - 1) + 2 * dnorm(z) - 1 / sqrt(pi))
 }

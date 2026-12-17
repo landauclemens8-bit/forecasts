@@ -60,8 +60,12 @@ mean_crps_hori = function(features, w = rep(1, length(features)), k = 50, origin
   names(cm) = c("crps_36", "crps_40", "crps_44", "crps_60", "crps_64", "crps_68")
   cm
 }
+
+#### mean crps of KNN for each horizon 
+
 mean1 = mean_crps_hori(c("T2M", "doy_sin", "doy_cos", "dew"))
-mean2 = mean_crps_hori(c("T2M", "doy_sin", "doy_cos", "dew"))
+
+
 # choosing wich features even matter (CRPS)
 # all possible feature combis 
 features = c("T2M", "doy_sin", "doy_cos", "WS10", "press", "dew")

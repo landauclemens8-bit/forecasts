@@ -15,8 +15,8 @@ om$time = as.POSIXct(om$time, format = "%Y-%m-%dT%H:%M", tz = "UTC")
 
 tail(om)
 # time to forecast
-targets_utc = as.POSIXct(c("2026-12-11 12:00", "2026-12-11 16:00", "2026-12-11 20:00",
-                            "2026-12-12 12:00", "2026-12-12 16:00", "2026-12-12 20:00"),
+targets_utc = as.POSIXct(c("2026-12-18 12:00", "2026-12-18 16:00", "2026-12-18 20:00",
+                            "2026-12-19 12:00", "2026-12-19 16:00", "2026-12-19 20:00"),
                           tz = "UTC")
 
 om_t = om |> filter(time %in% targets_utc)
