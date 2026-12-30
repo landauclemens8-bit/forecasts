@@ -22,6 +22,5 @@ ffm = Reduce(function(x, y) merge(x, y, by = "MESS_DATUM", all = TRUE), list(
   press[, c("MESS_DATUM", "P0")]
 ))
 names(ffm) = c ("time_utc", "T2M", "WS10", "press", "dew")
-
 saveRDS(ffm, "data/raw/ffm.rds")
 

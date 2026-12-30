@@ -19,9 +19,8 @@
 
 
 # result:
-# for the unprocessed ensemble the PIT hist is U-shaped and the covrage rates are far to low
-# with 0.4169 for the 95% and 0.177 for the 50%
-# with emos the covrage is close to the real value, but the intervals are again fare to large 
-# about 10 to 15 degrees arrrrg
-# hoffentlich kommt dazu was in der vorlesung dran 
-# die crps werte sind aber für jeden horizont besser als für nur KNN und besser als von KNN_ens
+# for the ensemble the PIT is strongly biased and slightly U-shaped (underdisperdes) and the covrage is 0.44
+# the crps of the ensamble is 1.030
+# for the emos the PIT is biased, forecasts are systematically to low, but far more 
+# calibrated as the raw ensemble and the crps is also lower as the of the KNN with, 
+# crps = 0.7
